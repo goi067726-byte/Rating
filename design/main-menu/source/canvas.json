@@ -1,0 +1,87 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T20:55:00Z"
+ },
+ "title": "Рейтинг дня: главный экран",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Телефон",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "Mac.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "Мак",
+   "is_interactive": true,
+   "expand": "fill",
+   "radius": 14
+  },
+  "Morning.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Утро",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "Day.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "День",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "Evening.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Вечер",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "Night.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Ночь",
+   "is_interactive": true,
+   "radius": 44
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Mac.dc.html",
+  "Morning.dc.html",
+  "Day.dc.html",
+  "Evening.dc.html",
+  "Night.dc.html"
+ ],
+ "notes": {
+  "times": {
+   "x": 0,
+   "y": 1010,
+   "text": "Приветствие и свет меняются сами по времени суток",
+   "kind": "title1",
+   "maxW": 1800
+  }
+ },
+ "designSystems": []
+}
