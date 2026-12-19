@@ -10,7 +10,16 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;300;400;500&display=swap">
 <style>
-body{margin:0}
+body{margin:0;background:#000}
+.rd ::selection{background:#fff;color:#000}
+.rd button{font-family:inherit;transition:filter .18s ease-out,transform .18s ease-out}
+.rd button:hover{filter:brightness(1.18)}
+.rd button:active{transform:scale(.985)}
+.rd button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rd button:disabled{filter:none;transform:none;cursor:default}
+.rd-rise{animation:rd-rise .24s cubic-bezier(.16,1,.3,1)}
+@keyframes rd-rise{from{transform:translateY(28px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.rd-rise{animation:none}.rd button{transition:none}}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; background: #000"><dc-import name="Main" time="evening" hint-size="390px,844px"></dc-import></div>

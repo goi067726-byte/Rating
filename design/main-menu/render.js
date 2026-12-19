@@ -22,10 +22,12 @@ function build(node, scope) {
   }
 
   const copy = node.cloneNode(false);
+  copy.handlers = {};
   for (const { name, value: raw } of [...node.attributes]) {
     if (name.startsWith('on')) {
       copy.removeAttribute(name);
-      copy.addEventListener(name.slice(2), value(name));
+      copy.handlers[name.slice(2)] = value(name);
+      copy.addEventListener(name.slice(2), run);
     } else if (name === 'disabled') {
       copy.disabled = Boolean(value(name));
     } else if (raw.includes('{{')) {
@@ -36,6 +38,32 @@ function build(node, scope) {
   return [copy];
 }
 
+function run(event) {
+  event.currentTarget.handlers[event.type]?.(event);
+}
+
+// Меняет на экране только то, что изменилось: фокус, прокрутка и анимация не сбиваются.
+function sync(parent, fresh) {
+  const old = [...parent.childNodes];
+  fresh.forEach((next, i) => {
+    const prev = old[i];
+    if (!prev) return parent.append(next);
+    const same = prev.nodeName === next.nodeName && prev.className === next.className;
+    if (!same) return prev.replaceWith(next);
+    if (next.nodeType === Node.TEXT_NODE) {
+      if (prev.data !== next.data) prev.data = next.data;
+      return;
+    }
+    for (const { name } of [...prev.attributes]) if (!next.hasAttribute(name)) prev.removeAttribute(name);
+    for (const { name, value } of [...next.attributes]) {
+      if (prev.getAttribute(name) !== value) prev.setAttribute(name, value);
+    }
+    prev.handlers = next.handlers;
+    sync(prev, [...next.childNodes]);
+  });
+  old.slice(fresh.length).forEach((node) => node.remove());
+}
+
 let current;
 function mount(Screen, templateId, props) {
   current?.componentWillUnmount();
@@ -43,10 +71,13 @@ function mount(Screen, templateId, props) {
   const template = document.getElementById(templateId).content;
   const screen = new Screen(props);
   screen.draw = () => {
-    const focused = [...app.querySelectorAll('button')].indexOf(document.activeElement);
-    app.replaceChildren(...[...template.childNodes].flatMap((node) => build(node, screen.renderVals())));
-    if (focused >= 0) app.querySelectorAll('button')[focused]?.focus({ preventScroll: true });
+    const wasOpen = app.querySelector('[tabindex="-1"]');
+    sync(app, [...template.childNodes].flatMap((node) => build(node, screen.renderVals())));
+    const panel = app.querySelector('[tabindex="-1"]');
+    if (panel && !wasOpen) panel.focus({ preventScroll: true });
+    if (!panel && wasOpen) app.querySelector('main button, header + button')?.focus({ preventScroll: true });
   };
+  app.replaceChildren();
   screen.draw();
   screen.componentDidMount();
   current = screen;
